@@ -2,10 +2,14 @@
 # Each node is a list: [Data, Pointer]. A pointer of -1 means "points to nothing".
 
 # Exercise 1
-LinkedList = []
-FirstNode = -1
-FirstEmpty = 0
-# Write code here to fill LinkedList with 6 nodes (see README)
+LinkedList=[]
+FirstNode=-1
+FirstEmpty=0
+for i in range(6):
+    if i<5:
+        LinkedList.append([-1,i+1])
+    else:
+        LinkedList.append([-1,-1])
 
 
 def IsEmpty():
@@ -35,7 +39,6 @@ def Search(Data):
             return CurrentPointer
         CurrentPointer=LinkedList[CurrentPointer][1]
     return -1
-    pass
 
 
 def CountNodes():
@@ -43,7 +46,7 @@ def CountNodes():
     CurrentPointer=FirstNode
     while CurrentPointer!=-1:
         Count+=1
-        CurrentPointer=LinkedList[CurrentPointer[1]]
+        CurrentPointer=LinkedList[CurrentPointer][1]
     return Count
 
 # Exercise 4
